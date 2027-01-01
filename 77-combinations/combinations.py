@@ -1,19 +1,15 @@
 class Solution:
-    def combine(self, n: int, k: int) -> list[list[int]]:
-        ans = []
-        def backtrack(i , sub=[]):
-            if len(sub) == k:
-                ans.append(sub.copy())
+    def combine(self, n: int, k: int) -> List[List[int]]:
+        num = [i for i in range(1, n + 1)]
+        res = []
+        cur = []
+        def backtrack(index):
+            if len(cur) == k:
+                res.append(cur[:])
                 return
-            if i == n+1:
-                return
-            sub.append(i)
-            backtrack(i+1)
-            sub.pop()
-            backtrack(i+1)
-        backtrack(1)
-        return ans
-
-
-
-        
+            for i in range(index, n):
+                cur.append(num[i])
+                backtrack(i + 1)
+                cur.pop()
+        backtrack(0)
+        return res
